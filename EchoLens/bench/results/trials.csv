@@ -1,0 +1,73 @@
+repeat,mode,trial,expected,recognized,actual,status,correct,end_ms,onset_ms,endpoint_ms,finalize_ms,plan_ms,dispatch_ms
+1,sequential,1,weekly,click weekly,weekly,Clicked,True,689.863,1489.863,481.174,25.269,161.42,22.0
+1,sequential,2,monthly,click monthly,monthly,Clicked,True,641.207,1441.207,480.544,31.973,108.636,20.054
+1,sequential,3,daily,click daily,daily,Clicked,True,631.709,1491.709,480.381,18.234,109.151,23.943
+1,sequential,4,compare,click compare,compare,Clicked,True,681.737,1521.737,480.573,20.007,163.974,17.182
+1,sequential,5,monthly,click weekly no click monthly,monthly,Clicked,True,682.297,2742.297,480.629,30.62,155.632,15.416
+1,sequential,6,reset,click reset,reset,Clicked,True,638.892,1558.892,480.636,23.822,117.254,17.18
+1,sequential,7,weekly,click weekly,weekly,Clicked,True,643.75,1503.75,480.801,21.357,133.809,7.783
+1,sequential,8,daily,click daily,daily,Clicked,True,661.107,1501.107,480.483,20.653,139.413,20.558
+1,concurrent-fixed,1,weekly,click weekly,weekly,Clicked,True,514.873,1314.873,481.329,1.416,0.087,32.041
+1,concurrent-fixed,2,monthly,click monthly,monthly,Clicked,True,535.983,1335.983,481.171,0.8,0.075,53.936
+1,concurrent-fixed,3,daily,click daily,daily,Clicked,True,524.743,1384.743,481.763,1.322,0.097,41.561
+1,concurrent-fixed,4,compare,click compare,compare,Clicked,True,509.316,1349.316,481.351,1.483,0.127,26.354
+1,concurrent-fixed,5,monthly,click weekly no click monthly,monthly,Clicked,True,542.863,2602.863,480.419,0.995,0.088,61.361
+1,concurrent-fixed,6,reset,click reset,reset,Clicked,True,514.946,1434.946,480.685,0.776,0.07,33.416
+1,concurrent-fixed,7,weekly,click weekly,weekly,Clicked,True,537.455,1397.455,480.974,1.314,0.081,55.087
+1,concurrent-fixed,8,daily,click daily,daily,Clicked,True,523.242,1363.242,480.504,1.519,0.083,41.136
+1,concurrent,1,weekly,click weekly,weekly,Clicked,True,369.01,1169.01,320.712,1.785,0.064,46.449
+1,concurrent,2,monthly,click monthly,monthly,Clicked,True,354.799,1154.799,320.891,1.379,0.186,32.343
+1,concurrent,3,daily,click daily,daily,Clicked,True,377.719,1237.719,321.597,1.155,0.061,54.906
+1,concurrent,4,compare,click compare,compare,Clicked,True,361.616,1201.616,321.648,0.735,0.075,39.159
+1,concurrent,5,monthly,click weekly no click monthly,monthly,Clicked,True,361.765,2421.765,320.539,1.006,0.069,40.151
+1,concurrent,6,reset,click reset,reset,Clicked,True,367.419,1287.419,321.444,1.372,0.061,44.542
+1,concurrent,7,weekly,click weekly,weekly,Clicked,True,356.868,1216.868,320.9,1.269,0.08,34.62
+1,concurrent,8,daily,click daily,daily,Clicked,True,375.526,1215.526,320.854,0.63,0.074,53.968
+2,concurrent-fixed,1,weekly,click weekly,weekly,Clicked,True,535.518,1335.518,480.86,1.388,0.081,53.189
+2,concurrent-fixed,2,monthly,click monthly,monthly,Clicked,True,538.357,1338.357,481.275,0.676,0.099,56.307
+2,concurrent-fixed,3,daily,click daily,daily,Clicked,True,510.781,1370.781,480.997,1.371,0.068,28.344
+2,concurrent-fixed,4,compare,click compare,compare,Clicked,True,527.6,1367.6,481.383,1.226,0.124,44.866
+2,concurrent-fixed,5,monthly,click weekly no click monthly,monthly,Clicked,True,527.521,2587.521,480.46,0.834,0.066,46.162
+2,concurrent-fixed,6,reset,click reset,reset,Clicked,True,550.851,1470.851,481.659,0.831,0.09,68.272
+2,concurrent-fixed,7,weekly,click weekly,weekly,Clicked,True,541.927,1401.927,481.439,1.436,0.081,58.972
+2,concurrent-fixed,8,daily,click daily,daily,Clicked,True,524.555,1364.555,481.007,1.33,0.107,42.111
+2,concurrent,1,weekly,click weekly,weekly,Clicked,True,368.861,1168.861,321.734,1.538,0.062,45.526
+2,concurrent,2,monthly,click monthly,monthly,Clicked,True,355.293,1155.293,320.617,1.158,0.143,33.376
+2,concurrent,3,daily,click daily,daily,Clicked,True,361.824,1221.824,320.897,1.074,0.07,39.783
+2,concurrent,4,compare,click compare,compare,Clicked,True,379.17,1219.17,320.861,0.717,0.06,57.533
+2,concurrent,5,monthly,click weekly no click monthly,monthly,Clicked,True,378.864,2438.864,321.317,0.998,0.38,56.169
+2,concurrent,6,reset,click reset,reset,Clicked,True,385.013,1305.013,321.506,1.226,0.062,62.22
+2,concurrent,7,weekly,click weekly,weekly,Clicked,True,358.588,1218.588,320.876,1.362,0.073,36.276
+2,concurrent,8,daily,click daily,daily,Clicked,True,358.603,1198.603,321.096,0.545,0.066,36.897
+2,sequential,1,weekly,click weekly,weekly,Clicked,True,658.719,1458.719,481.048,19.399,134.161,24.11
+2,sequential,2,monthly,click monthly,monthly,Clicked,True,662.032,1462.032,481.216,21.972,135.546,23.298
+2,sequential,3,daily,click daily,daily,Clicked,True,616.351,1476.351,480.618,17.167,102.693,15.872
+2,sequential,4,compare,click compare,compare,Clicked,True,613.89,1453.89,480.171,18.913,107.843,6.964
+2,sequential,5,monthly,click weekly no click monthly,monthly,Clicked,True,630.587,2690.587,480.82,33.036,106.369,10.363
+2,sequential,6,reset,click reset,reset,Clicked,True,621.094,1541.094,480.329,21.1,109.774,9.89
+2,sequential,7,weekly,click weekly,weekly,Clicked,True,612.625,1472.625,480.735,21.776,97.538,12.577
+2,sequential,8,daily,click daily,daily,Clicked,True,660.785,1500.785,481.241,26.842,132.881,19.821
+3,concurrent,1,weekly,click weekly,weekly,Clicked,True,364.387,1164.387,320.89,1.535,0.066,41.895
+3,concurrent,2,monthly,click monthly,monthly,Clicked,True,367.38,1167.38,321.21,1.137,0.063,44.969
+3,concurrent,3,daily,click daily,daily,Clicked,True,357.748,1217.748,321.182,1.084,0.076,35.406
+3,concurrent,4,compare,click compare,compare,Clicked,True,358.493,1198.493,321.201,0.921,0.088,36.283
+3,concurrent,5,monthly,click weekly no click monthly,monthly,Clicked,True,357.474,2417.474,320.945,1.254,0.153,35.122
+3,concurrent,6,reset,click reset,reset,Clicked,True,380.579,1300.579,321.274,1.11,0.059,58.136
+3,concurrent,7,weekly,click weekly,weekly,Clicked,True,353.628,1213.628,321.037,1.035,0.056,31.5
+3,concurrent,8,daily,click daily,daily,Clicked,True,354.32,1194.32,320.755,0.549,0.055,32.961
+3,sequential,1,weekly,click weekly,weekly,Clicked,True,648.684,1448.684,480.492,17.298,137.3,13.594
+3,sequential,2,monthly,click monthly,monthly,Clicked,True,619.442,1419.442,480.895,17.752,109.345,11.45
+3,sequential,3,daily,click daily,daily,Clicked,True,643.08,1503.08,481.092,22.809,116.964,22.215
+3,sequential,4,compare,click compare,compare,Clicked,True,642.064,1482.064,480.685,21.2,122.668,17.511
+3,sequential,5,monthly,click weekly no click monthly,monthly,Clicked,True,625.055,2685.055,480.635,30.411,98.358,15.651
+3,sequential,6,reset,click reset,reset,Clicked,True,615.607,1535.607,481.115,19.708,101.691,13.093
+3,sequential,7,weekly,click weekly,weekly,Clicked,True,637.912,1497.912,480.234,21.363,118.378,17.937
+3,sequential,8,daily,click daily,daily,Clicked,True,637.867,1477.867,480.501,19.56,117.082,20.724
+3,concurrent-fixed,1,weekly,click weekly,weekly,Clicked,True,543.222,1343.222,480.689,1.202,0.088,61.243
+3,concurrent-fixed,2,monthly,click monthly,monthly,Clicked,True,530.212,1330.212,480.614,0.66,0.069,48.869
+3,concurrent-fixed,3,daily,click daily,daily,Clicked,True,519.59,1379.59,481.268,1.291,0.06,36.972
+3,concurrent-fixed,4,compare,click compare,compare,Clicked,True,535.917,1375.917,480.673,1.242,0.08,53.922
+3,concurrent-fixed,5,monthly,click weekly no click monthly,monthly,Clicked,True,536.654,2596.654,480.536,0.829,0.067,55.223
+3,concurrent-fixed,6,reset,click reset,reset,Clicked,True,527.103,1447.103,480.876,0.723,0.075,45.429
+3,concurrent-fixed,7,weekly,click weekly,weekly,Clicked,True,549.516,1409.516,480.827,1.329,0.108,67.252
+3,concurrent-fixed,8,daily,click daily,daily,Clicked,True,534.485,1374.485,481.193,1.21,0.083,51.999

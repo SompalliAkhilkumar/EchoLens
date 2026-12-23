@@ -1,0 +1,22 @@
+{
+  "input_hz": 30,
+  "consumer_delay_ms": 500,
+  "processed": [
+    0,
+    15,
+    30,
+    45,
+    60,
+    75,
+    89
+  ],
+  "last_index": 89,
+  "counts": {
+    "frames": 90,
+    "changes": 90,
+    "ocr": 7,
+    "coalesced": 83,
+    "obsolete": 6
+  },
+  "drain_ms": 538.16
+}

@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8">
+<title>EchoLens · Voice control lab</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f5f6f1;color:#102e32;font:17px Arial,sans-serif}
+.shell{width:1280px;height:720px;display:grid;grid-template-columns:834px 1fr;overflow:hidden}
+main{padding:38px 48px}
+header,.line{display:flex;align-items:center;justify-content:space-between}
+.brand{display:flex;align-items:center;font-size:23px;letter-spacing:-.8px;font-weight:bold;gap:10px}
+.logo{display:inline-flex;align-items:flex-end;height:26px;gap:3px;transform:skew(-13deg)}
+.logo b{background:#137567;width:6px;height:15px;border-radius:2px}
+.logo b:nth-child(2){height:25px}.logo b:last-child{height:20px}
+.tag,small,.kicker{font: bold 12px 'Courier New',monospace;letter-spacing:1.25px;text-transform:uppercase}
+.tag{color:#55716c;background:#e5ede7;padding:8px 12px;border-radius:20px}
+h1{font-size:44px;letter-spacing:-1.8px;margin:32px 0 0}
+nav{display:flex;position:absolute;left:48px;top:174px;width:738px;height:64px;align-items:center;background:white;border:1px solid #dce3dc;border-radius:14px;padding:7px;gap:5px}
+button{font:600 21px Arial,sans-serif;flex:1;height:100%;cursor:pointer;color:#163e3c;border:0;background:white;border-radius:9px;position:relative}
+button.on{background:#c2efda;color:#0e483a}
+button:focus-visible{outline:2px solid #007983}
+article{position:absolute;top:262px;width:738px;height:384px;padding:28px 30px;background:white;border:1px solid #dde5dd;border-radius:18px}
+.kicker{color:#617777}
+#total{font-size:44px;letter-spacing:-1.6px;font-weight:600;line-height:1.45}
+#total span{font-size:21px;letter-spacing:0;color:#56716c}
+.period{font:17px Arial;color:#44625d;text-align:right}
+#plot{height:216px;width:100%;margin-top:10px;overflow:visible}
+footer{position:absolute;bottom:32px;width:738px;color:#5c706c;font-size:15px}
+#hit{font-weight:bold;color:#146a5d}
+aside{background:#102e32;color:#f9fff8;padding:40px 36px 24px;position:relative}
+aside header{margin-bottom:33px}
+aside .brand{font-size:26px}
+.live{display:flex;align-items:center;gap:7px;font:bold 12px monospace;letter-spacing:1px;color:#abf1ca}
+.live i{height:8px;width:8px;border-radius:50%;background:#87ecb9;box-shadow:0 0 0 4px #214b46}
+aside small{color:#93b6b5}
+#heard{font-size:27px;line-height:1.24;min-height:75px;padding-top:10px;letter-spacing:-.7px}
+#state{color:#aaf5cc;font-size:16px}
+#meter{height:28px;display:flex;align-items:center;gap:3px;max-width:113px}
+#meter i{height:4px;width:4px;background:#aaf5cc;border-radius:4px;transition:height .08s linear}
+#latency{border-top:1px solid #335458;border-bottom:1px solid #335458;padding:22px 0 23px;margin:19px 0 25px}
+#number{font-size:61px;letter-spacing:-2px;font-weight:600;line-height:1.25}
+#number span{font-size:24px;letter-spacing:0;color:#99c6bf}
+.track{height:7px;background:#365456;border-radius:4px;margin-top:9px;position:relative}
+#bar{height:100%;background:#aaf5cc;border-radius:4px;transition:width .22s ease-out;width:0}
+.entry{display:grid;grid-template-columns:1fr 110px 74px;align-items:center;font-size:16px;border-bottom:1px solid #27484d;padding:14px 0;text-transform:capitalize}
+.entry span{font-size:14px;color:#aaf5cc;text-align:right}
+.entry code{text-transform:none;font-size:14px;color:#c2d7d4;text-align:right}
+#activity{margin-top:3px}
+#stats{position:absolute;bottom:30px;left:36px;right:36px;font-size:14px;color:#9dbfba;line-height:1.6}
+#point{position:absolute;pointer-events:none;border:3px solid #e17330;z-index:2;border-radius:50%;width:38px;height:38px;transform:translate(-50%,-50%);display:none}
+</style>
+<div class="shell">
+<main>
+<header><div class="brand"><span class="logo"><b></b><b></b><b></b></span>Gridline</div><div class="tag">Sample energy data</div></header>
+<h1>Electricity use</h1>
+<nav aria-label="Chart controls"><button>Daily</button><button>Weekly</button><button>Monthly</button><button>Compare</button><button>Reset</button></nav>
+<article>
+<div class="line"><div><div class="kicker" id="label"></div><div id="total"></div></div>
+<div class="period"><div id="period"></div><div id="legend" style="margin-top:13px;color:#1c7967"></div></div></div>
+<svg id="plot" viewBox="0 0 676 216" role="img" aria-label="Electricity usage chart"></svg>
+</article>
+<footer class="line"><div>Say “click” followed by a button label.</div><div id="hit">Ready for a command</div></footer>
+</main>
+<aside>
+<header><div class="brand"><svg width="30" height="30" viewBox="0 0 30 30"><g fill="none" stroke="#aaf5cc" stroke-width="2.8" stroke-linecap="round"><circle cx="15" cy="15" r="13"/><path d="M8 14v2m5-8v14m5-11v8m5-5v2"/></g></svg>EchoLens</div><div class="live"><i></i><span id="source">AUDIO REPLAY</span></div></header>
+<small>Speech transcript</small><div id="heard">Waiting for speech…</div>
+<div class="line"><div id="state">Listening</div><div id="meter"></div></div>
+<div id="latency"><div class="line"><small>Last voice-to-click</small><small>Goal &lt; 1 s</small></div><div id="number">— <span>ms</span></div><div class="track"><div id="bar"></div></div>
+<div style="font-size:14px;color:#a8c3bf;margin-top:12px">From end of speech to confirmed click</div></div>
+<small>Recent commands</small><div id="activity"></div>
+<div id="stats"></div>
+</aside>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+let mode="daily", compare=false;
+window.clicks=[];
+const data={
+ daily:[[1,1.3,1.1,1.5,2.8,3.3,2.1,1.9,3.9,4.3,3.2,1.7],["00","02","04","06","08","10","12","14","16","18","20","22"],"24 hours"],
+ weekly:[[24,28,22,31,27,36,29],["Mon","Tue","Wed","Thu","Fri","Sat","Sun"],"7 days"],
+ monthly:[[712,650,785,825,721,795,907,841,690,745,829,803],["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"],"12 months"]
+};
+const buttons=[...document.querySelectorAll("nav button")];
+function draw(){
+ const [a,names,range]=data[mode],width=672/a.length;
+ $("label").textContent=mode+" view";
+ $("total").innerHTML=Number(a.reduce((x,y)=>x+y,0).toFixed(1)).toLocaleString('en-US')+" <span>kWh</span>";
+ $("period").textContent=range+" shown";
+ $("legend").textContent=compare?"Teal = current    /    Amber = previous":"Current period";
+ let svg=[16,56,96,136,176].map(y=>'<path stroke="#e1e9e5" d="M0 '+y+'h676"/>').join("");
+ a.forEach((v,i)=>{
+ let x=i*width+width*.17,h=144*v/Math.max(...a),w=width*(compare?.30:.66);
+ let prior=h*(.8+.32*Math.sin(i*12+3));
+ if(compare)svg+='<rect x="'+(x+w+4)+'" y="'+(176-prior)+'" width="'+w+'" height="'+prior+'" rx="4" fill="#efb26c"/>';
+ svg+='<rect x="'+x+'" y="'+(176-h)+'" width="'+w+'" height="'+h+'" rx="5" fill="'+(v===Math.max(...a)?"#10493f":"#36a487")+'"/><text x="'+(i+.5)*width+'" y="203" font-size="14" text-anchor="middle" fill="#486762">'+names[i]+'</text>';
+ });
+ $("plot").innerHTML=svg;
+ buttons.forEach(b=>{let v=b.textContent.toLowerCase();b.classList.toggle("on",v===mode||(v==="compare"&&compare))});
+}
+buttons.forEach(b=>b.addEventListener("click",()=>{
+ const v=b.textContent.toLowerCase();
+ window.clicks.push(v);
+ if(v==="reset"){mode="daily";compare=false}else if(v==="compare"){compare=!compare}else mode=v;
+ $("hit").textContent="Click "+String(window.clicks.length).padStart(2,"0")+"   /   "+b.textContent;
+ draw();
+}));
+draw();
+for(let k=0;k<16;k++)$("meter").append(document.createElement("i"));
+window.display=s=>{
+ $("source").textContent=s.source;
+ $("heard").textContent=s.text||"Waiting for speech…";
+ $("state").textContent=s.status;
+ [...$("meter").children].forEach((el,i)=>el.style.height=4+Math.min(1,s.rms/1400)*(7+14*Math.abs(Math.sin(i*3.45)))+"px");
+ if(s.ms!==null){$("number").innerHTML=s.ms+" <span>ms</span>";$("bar").style.width=Math.min(100,s.ms/10)+"%"}
+ $("activity").replaceChildren();
+ for(const row of s.recent){
+ let node=document.createElement("div");node.className="entry";
+ for(let j=0;j<3;j++){let t=document.createElement(["div","span","code"][j]);t.textContent=row[j];node.append(t)}
+ $("activity").append(node);
+ }
+ $("stats").textContent=s.stats;
+};
+</script>
+</html>

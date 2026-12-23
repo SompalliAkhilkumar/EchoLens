@@ -1,0 +1,336 @@
+{
+  "environment": {
+    "python": "3.12.16",
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "machine": "x86_64",
+    "chromium": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/143.0.7499.0 Safari/537.36",
+    "packages": {
+      "pocketsphinx": "5.0.4",
+      "Pillow": "13.0.0",
+      "playwright": "1.62.0"
+    },
+    "tesseract": "tesseract 5.5.0"
+  },
+  "runs": [
+    {
+      "repeat": 1,
+      "mode": "sequential",
+      "seconds": 19.151,
+      "counts": {
+        "frames": 8,
+        "ocr": 8,
+        "checks": 8,
+        "Clicked": 8
+      },
+      "clicks": [
+        "weekly",
+        "monthly",
+        "daily",
+        "compare",
+        "monthly",
+        "reset",
+        "weekly",
+        "daily"
+      ],
+      "exact_sequence": true,
+      "events": 8
+    },
+    {
+      "repeat": 1,
+      "mode": "concurrent-fixed",
+      "seconds": 19.151,
+      "counts": {
+        "frames": 569,
+        "changes": 9,
+        "ocr": 9,
+        "checks": 8,
+        "Clicked": 8
+      },
+      "clicks": [
+        "weekly",
+        "monthly",
+        "daily",
+        "compare",
+        "monthly",
+        "reset",
+        "weekly",
+        "daily"
+      ],
+      "exact_sequence": true,
+      "events": 8
+    },
+    {
+      "repeat": 1,
+      "mode": "concurrent",
+      "seconds": 19.152,
+      "counts": {
+        "frames": 566,
+        "changes": 9,
+        "ocr": 9,
+        "checks": 8,
+        "Clicked": 8
+      },
+      "clicks": [
+        "weekly",
+        "monthly",
+        "daily",
+        "compare",
+        "monthly",
+        "reset",
+        "weekly",
+        "daily"
+      ],
+      "exact_sequence": true,
+      "events": 8
+    },
+    {
+      "repeat": 2,
+      "mode": "concurrent-fixed",
+      "seconds": 19.152,
+      "counts": {
+        "frames": 569,
+        "changes": 9,
+        "ocr": 9,
+        "checks": 8,
+        "Clicked": 8
+      },
+      "clicks": [
+        "weekly",
+        "monthly",
+        "daily",
+        "compare",
+        "monthly",
+        "reset",
+        "weekly",
+        "daily"
+      ],
+      "exact_sequence": true,
+      "events": 8
+    },
+    {
+      "repeat": 2,
+      "mode": "concurrent",
+      "seconds": 19.151,
+      "counts": {
+        "frames": 568,
+        "changes": 9,
+        "ocr": 9,
+        "checks": 8,
+        "Clicked": 8
+      },
+      "clicks": [
+        "weekly",
+        "monthly",
+        "daily",
+        "compare",
+        "monthly",
+        "reset",
+        "weekly",
+        "daily"
+      ],
+      "exact_sequence": true,
+      "events": 8
+    },
+    {
+      "repeat": 2,
+      "mode": "sequential",
+      "seconds": 19.151,
+      "counts": {
+        "frames": 8,
+        "ocr": 8,
+        "checks": 8,
+        "Clicked": 8
+      },
+      "clicks": [
+        "weekly",
+        "monthly",
+        "daily",
+        "compare",
+        "monthly",
+        "reset",
+        "weekly",
+        "daily"
+      ],
+      "exact_sequence": true,
+      "events": 8
+    },
+    {
+      "repeat": 3,
+      "mode": "concurrent",
+      "seconds": 19.152,
+      "counts": {
+        "frames": 570,
+        "changes": 9,
+        "ocr": 9,
+        "checks": 8,
+        "Clicked": 8
+      },
+      "clicks": [
+        "weekly",
+        "monthly",
+        "daily",
+        "compare",
+        "monthly",
+        "reset",
+        "weekly",
+        "daily"
+      ],
+      "exact_sequence": true,
+      "events": 8
+    },
+    {
+      "repeat": 3,
+      "mode": "sequential",
+      "seconds": 19.151,
+      "counts": {
+        "frames": 8,
+        "ocr": 8,
+        "checks": 8,
+        "Clicked": 8
+      },
+      "clicks": [
+        "weekly",
+        "monthly",
+        "daily",
+        "compare",
+        "monthly",
+        "reset",
+        "weekly",
+        "daily"
+      ],
+      "exact_sequence": true,
+      "events": 8
+    },
+    {
+      "repeat": 3,
+      "mode": "concurrent-fixed",
+      "seconds": 19.153,
+      "counts": {
+        "frames": 569,
+        "changes": 9,
+        "ocr": 9,
+        "checks": 8,
+        "Clicked": 8
+      },
+      "clicks": [
+        "weekly",
+        "monthly",
+        "daily",
+        "compare",
+        "monthly",
+        "reset",
+        "weekly",
+        "daily"
+      ],
+      "exact_sequence": true,
+      "events": 8
+    }
+  ],
+  "summary": {
+    "sequential": {
+      "trials": 24,
+      "correct": 24,
+      "under_1s": 24,
+      "end_ms": {
+        "median": 640.05,
+        "p95": 682.297,
+        "max": 689.863
+      },
+      "onset_ms": {
+        "median": 1494.81,
+        "p95": 2690.587,
+        "max": 2742.297
+      },
+      "endpoint_ms": {
+        "median": 480.64,
+        "p95": 481.216,
+        "max": 481.241
+      },
+      "finalize_ms": {
+        "median": 21.28,
+        "p95": 31.973,
+        "max": 33.036
+      },
+      "plan_ms": {
+        "median": 117.17,
+        "p95": 161.42,
+        "max": 163.974
+      },
+      "dispatch_ms": {
+        "median": 17.18,
+        "p95": 23.943,
+        "max": 24.11
+      }
+    },
+    "concurrent-fixed": {
+      "trials": 24,
+      "correct": 24,
+      "under_1s": 24,
+      "end_ms": {
+        "median": 532.35,
+        "p95": 549.516,
+        "max": 550.851
+      },
+      "onset_ms": {
+        "median": 1375.2,
+        "p95": 2596.654,
+        "max": 2602.863
+      },
+      "endpoint_ms": {
+        "median": 480.99,
+        "p95": 481.659,
+        "max": 481.763
+      },
+      "finalize_ms": {
+        "median": 1.23,
+        "p95": 1.483,
+        "max": 1.519
+      },
+      "plan_ms": {
+        "median": 0.08,
+        "p95": 0.124,
+        "max": 0.127
+      },
+      "dispatch_ms": {
+        "median": 50.43,
+        "p95": 67.252,
+        "max": 68.272
+      }
+    },
+    "concurrent": {
+      "trials": 24,
+      "correct": 24,
+      "under_1s": 24,
+      "end_ms": {
+        "median": 361.79,
+        "p95": 380.579,
+        "max": 385.013
+      },
+      "onset_ms": {
+        "median": 1216.2,
+        "p95": 2421.765,
+        "max": 2438.864
+      },
+      "endpoint_ms": {
+        "median": 320.99,
+        "p95": 321.648,
+        "max": 321.734
+      },
+      "finalize_ms": {
+        "median": 1.12,
+        "p95": 1.538,
+        "max": 1.785
+      },
+      "plan_ms": {
+        "median": 0.07,
+        "p95": 0.186,
+        "max": 0.38
+      },
+      "dispatch_ms": {
+        "median": 39.97,
+        "p95": 58.136,
+        "max": 62.22
+      }
+    }
+  }
+}

@@ -1,0 +1,40 @@
+<!doctype html><html lang="en"><meta charset="utf-8">
+<style>
+*{box-sizing:border-box}body{color:#f4fbf4;background:#102e32;margin:0;padding:70px 85px;font:24px Arial,sans-serif;line-height:1.45}
+header,footer,.row{display:flex;align-items:center;justify-content:space-between}
+header,footer{color:#a7c8c3;font:600 18px monospace;letter-spacing:1.2px}
+header b{color:#a4f4c7}
+section{position:absolute;top:201px}
+h1{font-size:79px;line-height:1.08;letter-spacing:-3px;margin:0}
+em{color:#a4f4c7;font-style:normal}
+p{color:#c6dcda;font-size:26px;margin-top:33px}
+footer{position:absolute;bottom:57px;left:85px;right:85px;padding-top:22px;border-top:1px solid #476963;font-size:17px}
+#report{top:148px;display:none;width:1110px}
+h2{margin:0 0 31px;font-size:48px;letter-spacing:-1.5px}
+.row{margin:17px 0; font-size:23px}
+i{flex:1;height:25px;border-radius:6px;background:#264849;display:block;margin-right:18px}
+i b{background:#729e9d;border-radius:6px;height:100%;display:block}
+.row:last-child i b{background:#a4f4c7}
+.row strong{width:129px;text-align:right}
+.row span{width:340px}
+#report p{font-size:22px}
+</style>
+<header><b>ECHOLENS</b><span>SCOGO AI   /   ENGINEERING CHALLENGE</span></header>
+<section id="intro"><h1>Eight voice commands.<br><em>One mid-sentence change.</em></h1>
+<p>Watch the browser respond to synthetic speech played in real time.<br>On command five, listen for the correction from weekly to monthly.</p></section>
+<section id="report"><h2>Median time from speech end to click</h2><div id="rows"></div><p id="note"></p></section>
+<footer><span id="caption">LOCAL SPEECH RECOGNITION   /   SCREEN OCR   /   GUARDED CLICKS</span><span>SOMPALLI</span></footer>
+<script>
+window.report=data=>{
+ const get=id=>document.getElementById(id);
+ get("intro").style.display="none";get("report").style.display="block";
+ const names=["Sequential","Concurrent, fixed pause","Concurrent, adaptive pause"];
+ ["sequential","concurrent-fixed","concurrent"].forEach((key,n)=>{
+ let val=data[key].end_ms.median;
+ get("rows").innerHTML+='<div class="row"><span>'+names[n]+'</span><i><b style="width:'+Math.min(val/10,100)+'%"></b></i><strong>'+Math.round(val)+' ms</strong></div>';
+ });
+ const best=data.concurrent;
+ get("note").innerHTML="Adaptive mode completed <em>"+best.under_1s+" of "+best.trials+" trials</em> correctly within one second. Its 95th percentile was "+Math.round(best.end_ms.p95)+" ms.<br>Measured from speech onset, the median was "+(best.onset_ms.median/1000).toFixed(2)+" seconds.";
+ get("caption").textContent="HEADLESS CHROMIUM   /   EIGHT SYNTHETIC COMMANDS REPEATED THREE TIMES";
+}
+</script></html>
